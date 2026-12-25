@@ -36,13 +36,13 @@ stage.id=step===4?'gallery':'stage'
 let cake='<div class="cake '+(step===2?'lit':'')+'"><i style="left:24%"></i><i style="left:47%"></i><i style="left:70%"></i></div>'
 stage.innerHTML=[
 '<article><h1>Happy Birthday,<b>Spurthy!</b></h1><em>My sister by heart ♡</em><p>I made you a little surprise.</p>'+go('Turn on the lights')+'</article>'+frame(1,'The birthday girl ♡'),
-'<article><h2>Party for one?</h2><em>As if I’d let that happen.</em><p>Music, lights and your favourite people.<br>There’s just one thing missing…</p>'+go('Bring out the cake')+'</article>'+frame(8,'Your chaos crew'),
+'<article><h2>Party for one?</h2><em>As if I’d let that happen.</em><p>Music, lights and your favourite people.<br>There’s just one thing missing…</p>'+go('Light the candles')+'</article>'+frame(8,'Your chaos crew'),
 '<article><h2>Make a wish!</h2>'+cake+'<p>Keep it a secret, even from me.</p>'+go('Blow out the candles')+'</article>',
 '<article><h2>Wish sent ♡</h2>'+cake+'<em>Now save me the biggest slice.</em>'+go('Open our memories')+'</article>',
 '<article><h2>Us, in snapshots</h2><em id="count">'+(photo+1)+' / 9</em><div class="row"><button id="prev">← Previous</button><button id="next">Next →</button></div><p>One more thing before you go…</p>'+go('Read my letter')+'</article>'+frame(memories[photo],notes[photo]),
 '<article class="letter"><h2>Dear Spurthy,</h2><p>I was going to write something very serious. Then I saw that photo of us trying to look innocent and gave up.</p><p>Thank you for every laugh, every ridiculous argument and every time you made an ordinary day worth remembering.</p><em>Not sisters by blood,<br>but sisters by heart.</em><p>I hope this year gives you as many reasons to smile as you’ve given me. Happy birthday, my favourite chaos!</p><div class="row"><a href="scrapbook.jpg" download="Spurthy.jpg">Save scrapbook ↓</a><button id="back">See photos</button></div></article><a href="scrapbook.jpg" target="_blank" rel="noopener"><img style="width:min(70vw,340px);transform:rotate(4deg);box-shadow:0 14px 30px #50203044" src="scrapbook.jpg" alt="Open the full birthday scrapbook"></a>'
 ][step]
-if($('go'))$('go').onclick=()=>{if(!step){if(!chosen)listen();$('lights').innerHTML='<i></i>'.repeat(22)}step++;if([1,3,5].includes(step))party();render();window.scrollTo(0,0)}
+if($('go'))$('go').onclick=()=>{if(step===1&&!chosen)listen();if(!step){$('lights').innerHTML='<i></i>'.repeat(22)}step++;if([1,3,5].includes(step))party();render();window.scrollTo(0,0)}
 if(step===4)for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{photo=(photo+d+9)%9;render();$(id).focus({preventScroll:true})}
 if($('back'))$('back').onclick=()=>{step=4;render();window.scrollTo(0,0)}
 }
@@ -50,3 +50,4 @@ $('restart').onclick=()=>{step=photo=0;$('lights').innerHTML='';document.querySe
 document.onkeydown=e=>{if(step===4&&['ArrowLeft','ArrowRight'].includes(e.key))$(e.key==='ArrowLeft'?'prev':'next').click()}
 render()
 </script></body></html>
+
